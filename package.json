@@ -1,0 +1,42 @@
+{
+  "name": "lg4-course-portal",
+  "version": "1.0.0",
+  "description": "LG-4 Course Enrolment and Assignment Portal (Section 223 S-016)",
+  "main": "src/server.js",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "provision": "node src/provision.js",
+    "test": "node --test tests",
+    "test:coverage": "c8 --check-coverage --lines 80 --include=src/** node --test tests"
+  },
+  "keywords": [
+    "express",
+    "sqlite",
+    "mongodb",
+    "mongoose",
+    "jwt",
+    "rbac"
+  ],
+  "author": "Section 223 LG-4",
+  "license": "ISC",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.6",
+    "jsonwebtoken": "^9.0.3",
+    "mongoose": "^8.24.15",
+    "multer": "^2.5.0",
+    "sqlite": "^5.1.1",
+    "sqlite3": "^6.0.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "c8": "^12.0.0",
+    "newman": "^6.2.3"
+  }
+}
