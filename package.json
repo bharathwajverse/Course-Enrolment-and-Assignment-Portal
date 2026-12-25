@@ -10,8 +10,8 @@
     "start": "node src/server.js",
     "dev": "node --watch src/server.js",
     "provision": "node src/provision.js",
-    "test": "node --test tests",
-    "test:coverage": "c8 --check-coverage --lines 80 --include=src/** node --test tests"
+    "test": "node --test tests/auth-validation.test.js tests/stores.test.js tests/http.test.js tests/streams-config.test.js tests/mongo.test.js",
+    "test:coverage": "c8 --check-coverage --lines 80 --include=src/** node --test tests/auth-validation.test.js tests/stores.test.js tests/http.test.js tests/streams-config.test.js tests/mongo.test.js"
   },
   "keywords": [
     "express",
