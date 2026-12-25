@@ -2,7 +2,7 @@
 
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
-const { mkdtemp, readFile, rm } = require('node:fs/promises');
+const { mkdtemp, readdir, readFile, rm } = require('node:fs/promises');
 const { tmpdir } = require('node:os');
 const path = require('node:path');
 const { Readable } = require('node:stream');
@@ -45,7 +45,28 @@ test('csvTransform handles empty streams and rejects malformed rows with line nu
   );
 });
 
-test('exportGradebook logs rejected gradebook rows to errors.log', async t => {
+test('csvTransform streams 10,000+ rows in bounded chunks with header', async () => {
+  const totalRows = 10000;
+  async function* generateRows() {
+    for (let i = 1; i <= totalRows; i++) {
+      yield { studentName: 'Student ' + i, assignmentTitle: 'Lab ' + (i % 5), score: i % 101, maxScore: 100 };
+    }
+  }
+  let lines = 0;
+  let tail = '';
+  await pipeline(Readable.from(generateRows()), csvTransform(), async function (source) {
+    for await (const chunk of source) {
+      const text = tail + chunk.toString();
+      const parts = text.split('\r\n');
+      tail = parts.pop();
+      lines += parts.length;
+    }
+  });
+  assert.equal(tail, '');
+  assert.equal(lines, totalRows + 1);
+});
+
+test('exportGradebook logs rejected gradebook rows to errors.log and cleans temp folder', async t => {
   const dataDir = await mkdtemp(path.join(tmpdir(), 'lg4-gradebook-'));
   t.after(() => rm(dataDir, { recursive: true, force: true }));
   const fakeStore = {
@@ -62,4 +83,6 @@ test('exportGradebook logs rejected gradebook rows to errors.log', async t => {
   await assert.rejects(handler(req, res), err => err.badRow === 1);
   const log = await readFile(path.join(dataDir, 'logs', 'errors.log'), 'utf8');
   assert.match(log, /rejectedGradeRow/);
+  const leftoverExports = await readdir(path.join(dataDir, 'exports'));
+  assert.equal(leftoverExports.length, 0);
 });

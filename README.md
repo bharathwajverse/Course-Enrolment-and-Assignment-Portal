@@ -1,7 +1,9 @@
 # LG-4 — Course Enrolment and Assignment Portal
 
 **Course:** Backend Development Fundamentals (Modules 1–10, CO1–CO5)  
+**Faculty:** Mr Yugandhar Gurjalwar  
 **Section:** 223 (S-016) — Learning Group 4 (`LG-4`)  
+**Repository:** [bharathwajverse/Course-Enrolment-and-Assignment-Portal](https://github.com/bharathwajverse/Course-Enrolment-and-Assignment-Portal) (`v1-sqlite`, `v2-mongodb`)  
 **Team Members:** Srijani Yerram, Srimurthi Ashish, Sure Abhiram, Syed Israr Hussain, Syalada Sai Manikanta Bharadwaj
 
 A learning API where faculty publish courses and assignments, students enrol and submit files, and faculty grade submissions and export CSV gradebooks.
@@ -178,8 +180,30 @@ All endpoints (except `/auth/*`) require `Authorization: Bearer <token>`. Respon
 
 ---
 
-## Sample Files & Postman Collection
+## Sample Files, Schema ERD & Documentation
 
 - Sample submission upload file: [`samples/submission.txt`](samples/submission.txt)
 - Sample gradebook CSV output: [`samples/sample-gradebook.csv`](samples/sample-gradebook.csv)
 - Postman collection (covering success and failure cases across all endpoints): [`postman/LG4.postman_collection.json`](postman/LG4.postman_collection.json)
+- Project planner, verification record, report & demo deck: [`docs/LG4-project-planner.md`](docs/LG4-project-planner.md), [`docs/LG4-verification.md`](docs/LG4-verification.md), [`docs/LG4-project-report.pdf`](docs/LG4-project-report.pdf), [`docs/LG4-demo.pptx`](docs/LG4-demo.pptx)
+
+```mermaid
+erDiagram
+    USERS ||--o{ COURSES : teaches
+    USERS ||--o{ ENROLMENTS : holds
+    COURSES ||--o{ ENROLMENTS : accepts
+    COURSES ||--o{ ASSIGNMENTS : publishes
+    ASSIGNMENTS ||--o{ SUBMISSIONS : receives
+    USERS ||--o{ SUBMISSIONS : submits
+    SUBMISSIONS ||--o| GRADES : earns
+```
+
+## Eight-Week Milestones
+
+| Week | Milestone | Evidence |
+| --- | --- | --- |
+| 1 | Kick-off | Roster, resource ownership, repo setup, 6-table ERD/schema |
+| 3 | Review 1: SQLite API | CRUD across all 5 resources, JOINs, validation, status codes |
+| 5 | Review 2: Secure Phase 1 (`v1-sqlite`) | Register/login, JWT, 3-role RBAC, file logs, disk uploads, CSV gradebook stream |
+| 7 | Review 3: MongoDB Port | Mongoose schemas with refs/populate, `GET /courses` search/filter/sort/pagination |
+| 8 | Final Submission (`v2-mongodb`) | Postman/Newman verification, README, demo, individual viva & member Git history |
