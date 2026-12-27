@@ -65,11 +65,13 @@ A learning API where faculty publish courses and assignments, students enrol and
    ```
    *(If `.env` or `TEST_MONGODB_URI` has `MONGODB_URI`, MongoDB integration tests run against an isolated temporary database and clean up automatically; otherwise they skip cleanly.)*
 
-6. **Run the Postman collection via Newman (optional):**
-   Start the server (`npm start`), provision a faculty account, and run:
+6. **Run the Postman collection via Newman or Postman:**
+   Start the server (`npm start`), provision a faculty account, and run with the provided environment file:
    ```bash
-   npx newman run postman/LG4.postman_collection.json --env-var baseUrl=http://localhost:3000 --env-var facultyEmail=faculty@example.org --env-var facultyPassword=StrongPassword123!
+   npx newman run postman/LG4.postman_collection.json -e postman/LG4.postman_environment.json
    ```
+   *(Or override variables inline with `--env-var baseUrl=http://localhost:3000 --env-var facultyEmail=faculty@example.org --env-var facultyPassword=StrongPassword123!`.)*
+   If importing into **Postman Desktop** or **Postman for VS Code**, import both `postman/LG4.postman_collection.json` and `postman/LG4.postman_environment.json`, select the **`LG-4 Local`** environment, and ensure `samples/submission.txt` resolves in Postman's working directory (repo root, or `~/Postman/files` in Postman for VS Code).
 
 ---
 
@@ -116,6 +118,7 @@ src/
     mongo.js              Mongoose repository with populate(), aggregation search, and cursor stream
 postman/
   LG4.postman_collection.json
+  LG4.postman_environment.json
 samples/
   submission.txt
   sample-gradebook.csv
@@ -185,6 +188,7 @@ All endpoints (except `/auth/*`) require `Authorization: Bearer <token>`. Respon
 - Sample submission upload file: [`samples/submission.txt`](samples/submission.txt)
 - Sample gradebook CSV output: [`samples/sample-gradebook.csv`](samples/sample-gradebook.csv)
 - Postman collection (covering success and failure cases across all endpoints): [`postman/LG4.postman_collection.json`](postman/LG4.postman_collection.json)
+- Postman environment (`baseUrl`, `facultyEmail`, `facultyPassword`): [`postman/LG4.postman_environment.json`](postman/LG4.postman_environment.json)
 - Project planner, verification record, report & demo deck: [`docs/LG4-project-planner.md`](docs/LG4-project-planner.md), [`docs/LG4-verification.md`](docs/LG4-verification.md), [`docs/LG4-project-report.pdf`](docs/LG4-project-report.pdf), [`docs/LG4-demo.pptx`](docs/LG4-demo.pptx)
 
 ```mermaid
