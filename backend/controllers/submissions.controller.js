@@ -143,6 +143,12 @@ export async function getSubmissionById(req, res, next) {
   }
 }
 
+/**
+ * Accept a student upload only after validating identity, deadline and active enrolment.
+ * A UUID becomes the disk file key; the original filename is display metadata.
+ * The unique assignment/student index also rejects concurrent duplicate inserts.
+ * Errors enter the catch handler, which attempts to remove the newly written file.
+ */
 export async function createSubmission(req, res, next) {
   let savedPath = null;
   try {
@@ -217,6 +223,11 @@ export async function createSubmission(req, res, next) {
   }
 }
 
+/**
+ * Reject uploads after the deadline and changes to graded submissions.
+ * Write the replacement first, save its new metadata, then remove the old file.
+ * On an error, the handler attempts to remove the new path.
+ */
 export async function replaceSubmission(req, res, next) {
   let newPath = null;
   try {
@@ -270,6 +281,10 @@ export async function replaceSubmission(req, res, next) {
   }
 }
 
+/**
+ * Check the requesting student or course faculty before reading the file.
+ * Stream the file to the HTTP response instead of buffering the whole download.
+ */
 export async function downloadSubmissionFile(req, res, next) {
   try {
     const submissionId = objectIdSchema.parse(req.params.submissionId);
