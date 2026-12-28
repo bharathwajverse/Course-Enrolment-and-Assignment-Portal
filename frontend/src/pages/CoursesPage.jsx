@@ -398,7 +398,7 @@ export default function CoursesPage() {
                               course.seatsLeft > 0 ? 'text-emerald-600' : 'text-red-600'
                             }
                           >
-                            {course.seatsLeft} seats left
+                            {course.seatsLeft} {course.seatsLeft === 1 ? 'seat' : 'seats'} left
                           </span>
                         </div>
                         <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-100">

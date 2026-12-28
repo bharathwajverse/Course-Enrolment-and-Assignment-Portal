@@ -511,19 +511,19 @@ export default function CourseDetailPage() {
                         ({formatBytes(sub.fileSize)})
                       </span>
                     </td>
-                    <td className="px-5 py-3.5 text-xs text-slate-500">
+                    <td className="whitespace-nowrap px-5 py-3.5 text-xs text-slate-500">
                       {formatDateTime(sub.submittedAt)}
                     </td>
-                    <td className="px-5 py-3.5">
+                    <td className="whitespace-nowrap px-5 py-3.5">
                       {sub.grade ? (
-                        <span className="rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-semibold text-emerald-700 border border-emerald-200">
+                        <span className="inline-flex whitespace-nowrap rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-semibold text-emerald-700 border border-emerald-200">
                           {sub.grade.score} / {sub.maxScore}
                         </span>
                       ) : (
                         <span className="text-xs text-slate-400">Pending</span>
                       )}
                     </td>
-                    <td className="px-5 py-3.5 text-right">
+                    <td className="whitespace-nowrap px-5 py-3.5 text-right">
                       <div className="inline-flex items-center gap-1.5">
                         <button
                           type="button"
@@ -537,7 +537,7 @@ export default function CourseDetailPage() {
                           <button
                             type="button"
                             onClick={() => openGradeModal(sub, sub.grade)}
-                            className="rounded-lg border border-indigo-200 bg-indigo-50 px-2.5 py-1 text-xs font-semibold text-indigo-700 hover:bg-indigo-100"
+                            className="whitespace-nowrap rounded-lg border border-indigo-200 bg-indigo-50 px-2.5 py-1 text-xs font-semibold text-indigo-700 hover:bg-indigo-100"
                           >
                             {sub.grade ? 'Edit Grade' : 'Grade'}
                           </button>
@@ -587,11 +587,11 @@ export default function CourseDetailPage() {
                   <tr key={g.id} className="hover:bg-slate-50/70">
                     <td className="px-5 py-3.5 font-medium text-slate-900">{g.studentName}</td>
                     <td className="px-5 py-3.5 text-slate-600">{g.assignmentTitle}</td>
-                    <td className="px-5 py-3.5 font-semibold text-emerald-700">
+                    <td className="whitespace-nowrap px-5 py-3.5 font-semibold text-emerald-700">
                       {g.score} / {g.maxScore}
                     </td>
                     <td className="px-5 py-3.5 text-slate-600">{g.feedback || '—'}</td>
-                    <td className="px-5 py-3.5 text-xs text-slate-500">{formatDate(g.gradedAt)}</td>
+                    <td className="whitespace-nowrap px-5 py-3.5 text-xs text-slate-500">{formatDate(g.gradedAt)}</td>
                     {manageable && (
                       <td className="px-5 py-3.5 text-right">
                         <button
@@ -646,7 +646,7 @@ export default function CourseDetailPage() {
                         {enr.status}
                       </span>
                     </td>
-                    <td className="px-5 py-3.5 text-xs text-slate-500">{formatDate(enr.enrolledAt)}</td>
+                    <td className="whitespace-nowrap px-5 py-3.5 text-xs text-slate-500">{formatDate(enr.enrolledAt)}</td>
                   </tr>
                 ))}
               </tbody>
