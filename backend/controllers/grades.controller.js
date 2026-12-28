@@ -101,6 +101,11 @@ export async function getGradeById(req, res, next) {
   }
 }
 
+/**
+ * Validate the input, limit grading to admins or the course owner, and enforce
+ * the assignment-specific maximum score in addition to the schema bounds.
+ * A unique submission reference prevents recording a second grade.
+ */
 export async function createGrade(req, res, next) {
   try {
     const body = createGradeSchema.parse(req.body);
@@ -152,6 +157,10 @@ export async function createGrade(req, res, next) {
   }
 }
 
+/**
+ * Apply only provided score/feedback fields and preserve omitted fields.
+ * A changed score must remain within the current assignment maximum.
+ */
 export async function updateGrade(req, res, next) {
   try {
     const gradeId = objectIdSchema.parse(req.params.gradeId);

@@ -15,7 +15,7 @@ This document divides the repository equally into **4 balanced, non-overlapping 
 | **Member 1** (`abhiram547` — `[Roll No.]`) | Core Server, MongoDB Atlas, Seeder, JWT Auth & App Shell | 20 | 1,279 | Express 5 bootstrap, Atlas DB connection + SRV fallback, idempotent seeder, `bcrypt` + JWT auth, live session verification, Login/Register UI & protected routes |
 | **Member 2** (`srijani yerra` — `252U1R1232`) | RBAC, Error Logging, Admin Dashboard, Validation, Assignments & CSV Stream | 14 | 1,279 | Role guards, async JSONL `error.log`, Admin stats/users/faculty/logs API & dashboard, Zod validation, Assignments CRUD & streaming CSV gradebook export |
 | **Member 3** (`Syalada Sai Manikanta Bharadwaj` — `[Roll No.]`) | Courses & Enrolments CRUD, Aggregation Query API, Courses UI, CI & Docs | 16 | 1,355 | Course CRUD, `$lookup`/`$facet` search/filter/sort/pagination, transactional enrolment seat-capacity check, Courses catalog UI, CI workflow & docs |
-| **Member 4** (`[Name]` — `[Roll No.]`) | Submissions File Pipeline, Grades CRUD & Course Detail Workspace UI | 7 | 1,400 | 5 MB `multer` upload/replace/delete with deadline & graded-lock checks, streamed downloads, Grades CRUD (`score <= maxScore`) & tabbed Course Detail UI |
+| **Member 4** (`SRIMURTHI ASHISH` — `252U1R1233`) | Submissions File Pipeline, Grades CRUD & Course Detail Workspace UI | 7 | 1,400 | 5 MB `multer` upload/replace/delete with deadline & graded-lock checks, streamed downloads, Grades CRUD (`score <= maxScore`) & tabbed Course Detail UI |
 
 \* Exact physical line counts across all tracked non-lockfile files (excluding generated `package-lock.json` files and this `CONTRIBUTION.md`).
 
