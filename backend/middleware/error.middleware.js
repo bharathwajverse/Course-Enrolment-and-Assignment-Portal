@@ -86,3 +86,7 @@ export async function errorHandler(err, req, res, _next) {
 
   return res.status(statusCode).json(payload);
 }
+/**
+ * Handles application errors centrally and sends
+ * a consistent error response to the client.
+ */
