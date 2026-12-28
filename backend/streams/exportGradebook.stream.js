@@ -1,3 +1,7 @@
+/**
+ * Exports course gradebook data as a CSV stream.
+ */
+
 import { Transform } from 'node:stream';
 import { pipeline } from 'node:stream/promises';
 import Assignment from '../models/Assignment.js';
