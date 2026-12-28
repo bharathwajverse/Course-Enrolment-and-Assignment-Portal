@@ -1,6 +1,6 @@
 # Team Contribution & Viva Guide — Course Enrolment and Assignment Portal
 
-**Project:** Course Enrolment and Assignment Portal (MERN Stack — Section 223 · S-016 · Group LG-4)
+**Project:** Course Enrolment and Assignment Portal (MERN Stack — Section 211 · S-016 · Group LG-4)
 
 This document divides the repository equally into **4 balanced, non-overlapping vertical modules** covering **100% of tracked source, config, and documentation files** (57 non-lockfile files · 5,313 lines; average **1,328 lines/member**, spread ±5.4%).
 

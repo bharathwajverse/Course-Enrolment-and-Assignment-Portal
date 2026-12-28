@@ -1,6 +1,6 @@
 # Course Enrolment and Assignment Portal (LG-4)
 
-Full-stack MERN application (**Backend Development Fundamentals · Section 223 · S-016 · Group LG-4**) built with **Express 5**, **MongoDB Atlas (Mongoose)**, **Zod**, **JWT + bcryptjs**, streaming **CSV gradebook export**, and **Vite + React 19 + Tailwind CSS v4**.
+Full-stack MERN application (**Backend Development Fundamentals · Section 211 · S-016 · Group LG-4**) built with **Express 5**, **MongoDB Atlas (Mongoose)**, **Zod**, **JWT + bcryptjs**, streaming **CSV gradebook export**, and **Vite + React 19 + Tailwind CSS v4**.
 
 **Faculty:** Mr. Yugandhar Gurjalwar  
 **Team:** Srijani Yerram (`courses`) · Srimurthi Ashish (`enrolments`) · Sure Abhiram (`assignments`) · Syed Israr Hussain (`submissions`) · Syalada Sai Manikanta Bharadwaj (`grades`, auth & CSV gradebook stream)

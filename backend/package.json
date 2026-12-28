@@ -1,7 +1,7 @@
 {
   "name": "lg4-course-portal-backend",
   "version": "2.0.0",
-  "description": "Course Enrolment and Assignment Portal API (Section 223, Group LG-4)",
+  "description": "Course Enrolment and Assignment Portal API (Section 211, Group LG-4)",
   "type": "module",
   "main": "server.js",
   "engines": {

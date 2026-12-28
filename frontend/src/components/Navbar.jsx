@@ -41,7 +41,7 @@ export default function Navbar() {
               Course Enrolment Portal
             </div>
             <div className="hidden text-[11px] font-medium text-slate-500 sm:block">
-              Section 223 · Group LG-4
+              Section 211 · Group LG-4
             </div>
           </div>
         </Link>
