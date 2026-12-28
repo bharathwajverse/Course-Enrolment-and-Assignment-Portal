@@ -3,6 +3,12 @@ import User from '../models/User.js';
 import { JWT_ISSUER } from '../utils/constants.js';
 import { createHttpError, isValidObjectId } from '../utils/http.js';
 
+/**
+ * Verify the Bearer JWT and attach the live, non-suspended user to `req.user`.
+ * @param {import('express').Request} req
+ * @param {import('express').Response} _res
+ * @param {import('express').NextFunction} next
+ */
 export async function authenticate(req, _res, next) {
   const authHeader = req.headers.authorization;
   if (!authHeader || !authHeader.startsWith('Bearer ')) {
