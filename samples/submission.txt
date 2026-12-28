@@ -1,1 +1,0 @@
-My submission explains how an Express router passes a validated request to its controller.

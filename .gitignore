@@ -1,6 +1,23 @@
+# Dependencies
 node_modules/
+
+# Environment variables (never commit real secrets)
 .env
+*.env
+!.env.example
+
+# Runtime data & logs
+logs/
+*.log
+uploads/
+tmp/
 data/
 *.sqlite
 *.db
-coverage/
+
+# Frontend build output
+frontend/dist/
+
+# OS / Editor files
+.DS_Store
+Thumbs.db
