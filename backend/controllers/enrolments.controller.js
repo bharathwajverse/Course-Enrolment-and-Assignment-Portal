@@ -105,11 +105,14 @@ export async function createEnrolment(req, res, next) {
       return next(createHttpError(400, 'studentId must reference a student account'));
     }
 
+    // Run duplicate and seat-capacity checks atomically inside a MongoDB transaction
+    // so concurrent requests cannot overbook the last seat or double-enrol a student.
     let createdId;
     await session.withTransaction(async () => {
       const course = await Course.findById(body.courseId).session(session);
       if (!course) throw createHttpError(404, 'Course not found');
 
+      // Backed by the unique { course: 1, student: 1 } index on Enrolment
       const existing = await Enrolment.findOne({ course: course._id, student: student._id }).session(session);
       if (existing) throw createHttpError(409, 'Student is already enrolled in this course');
 
@@ -158,6 +161,7 @@ export async function updateEnrolment(req, res, next) {
       return next(createHttpError(403, 'You can only update your own enrolment'));
     }
 
+    // Re-check seat capacity when reactivating a previously withdrawn enrolment
     if (body.status === 'active' && enrolment.status !== 'active') {
       const course = await Course.findById(enrolment.course).lean();
       const activeCount = await Enrolment.countDocuments({

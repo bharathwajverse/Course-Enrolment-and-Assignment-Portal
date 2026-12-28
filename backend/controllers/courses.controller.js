@@ -41,6 +41,7 @@ export async function listCourses(req, res, next) {
     const match = {};
 
     if (query.search) {
+      // Escape user-supplied regex metacharacters before building a case-insensitive matcher
       const rx = new RegExp(escapeRegex(query.search), 'i');
       match.$or = [{ title: rx }, { facultyName: rx }];
     }
@@ -57,7 +58,9 @@ export async function listCourses(req, res, next) {
     const sortField = query.sort === 'enrolmentCount' ? 'enrolmentCount' : 'startDate';
     const dir = query.order === 'desc' ? -1 : 1;
 
+    // Single aggregation pipeline: join faculty + active enrolments, compute seatsLeft, filter, and paginate
     const [result] = await Course.aggregate([
+      // Join the owning faculty document from the users collection
       {
         $lookup: {
           from: User.collection.name,
@@ -67,6 +70,7 @@ export async function listCourses(req, res, next) {
         },
       },
       { $unwind: '$facultyDoc' },
+      // Count only active enrolments per course using a correlated subquery
       {
         $lookup: {
           from: Enrolment.collection.name,
@@ -87,6 +91,7 @@ export async function listCourses(req, res, next) {
           as: 'activeEnrolments',
         },
       },
+      // Derive API-friendly IDs, faculty display fields, and live seat availability
       {
         $addFields: {
           id: { $toString: '$_id' },
@@ -102,6 +107,7 @@ export async function listCourses(req, res, next) {
           },
         },
       },
+      // Apply search/department/credits/seatsLeft filters after computed fields exist
       ...(Object.keys(match).length ? [{ $match: match }] : []),
       {
         $project: {
@@ -122,6 +128,7 @@ export async function listCourses(req, res, next) {
           updatedAt: 1,
         },
       },
+      // $facet computes total matching count and the requested page slice in one round-trip
       {
         $facet: {
           meta: [{ $count: 'total' }],
